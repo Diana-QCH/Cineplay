@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CinePlay - Trailers</title>
+  <link rel="preconnect" href="https://img.youtube.com">
+  <link rel="preconnect" href="https://www.youtube.com">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="login-view" id="loginView">
+    <section class="login-panel" aria-labelledby="loginTitle">
+      <div class="brand">CinePlay</div>
+      <h1 id="loginTitle">Bienvenido</h1>
+      <p class="auth-intro">Elige una opcion para entrar al catalogo de trailers.</p>
+      <div class="auth-actions">
+        <button class="auth-option primary-option" id="openLoginModal" type="button">Iniciar sesion</button>
+        <button class="auth-option" id="openRegisterModal" type="button">Nuevo usuario</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-content auth-modal-content">
+      <button class="close-button" id="closeLoginModal" type="button" aria-label="Cerrar inicio de sesion">x</button>
+      <h2 id="loginModalTitle">Iniciar sesion</h2>
+      <form id="loginForm" class="login-form">
+        <label for="username">Usuario</label>
+         <input id="username" name="username" type="text" autocomplete="username" placeholder="Tu usuario" required>
+
+        <label for="password">Contrasena</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Tu contrasena" required>
+
+        <p class="login-error" id="loginError" role="alert"></p>
+        <button type="submit">Entrar</button>
+      </form>
+      </div>
+  </div>
+
+  <div class="modal hidden" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle">
+    <div class="modal-content auth-modal-content">
+      <button class="close-button" id="closeRegisterModal" type="button" aria-label="Cerrar registro">x</button>
+      <h2 id="registerModalTitle">Nuevo usuario</h2>
+      <form id="registerForm" class="login-form">
+        <label for="registerName">Nombre</label>
+        <input id="registerName" name="name" type="text" autocomplete="name" placeholder="Tu nombre" required>
+
+        <label for="registerUsername">Usuario</label>
+        <input id="registerUsername" name="username" type="text" autocomplete="username" placeholder="Crea un usuario" required>
+
+        <label for="registerPassword">Contrasena</label>
+        <input id="registerPassword" name="password" type="password" autocomplete="new-password" placeholder="Minimo 4 caracteres" minlength="4" required>
+
+        <label for="registerConfirm">Repetir contrasena</label>
+        <input id="registerConfirm" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Repite tu contrasena" minlength="4" required>
+
+        <p class="login-error" id="registerError" role="alert"></p>
+        <button type="submit">Crear cuenta</button>
+      </form>
+      </div>
+  </div>
+
+  <main class="app-view hidden" id="appView">
+    <header class="topbar">
+      <div class="brand">CinePlay</div>
+      <nav aria-label="Secciones">
+        <a href="#favoritos">Favoritos</a>
+        <a href="#populares">Populares</a>
+        <a href="#accion">Accion</a>
+        <a href="#drama">Drama y misterio</a>
+        <a href="#terror">Terror</a>
+        <a href="#comedias">Comedias</a>
+                <button class="nav-add-button" id="openAddModal" type="button">Agregar</button>
+      </nav>
+      <span class="user-badge" id="currentUser"></span>
+      <button class="logout-button" id="logoutButton" type="button">Salir</button>
+    </header>
+
+    <section class="hero" id="hero">
+      <div class="hero-content">
+        <span class="tag">Trailer destacado</span>
+        <h1 id="heroTitle">Dune: Part Two</h1>
+        <p id="heroDescription">Paul Atreides une fuerzas con Chani y los Fremen mientras busca venganza y enfrenta un destino que podria cambiar el universo.</p>
+        <button class="play-button" id="heroPlay" type="button">Ver trailer</button>
+      </div>
+    </section>
+
+    <section class="movie-section favorite-section" id="favoritos">
+      <div class="section-heading">
+        <h2>Favoritos</h2>
+        <p>Tus trailers preferidos en un solo lugar.</p>
+      </div>
+      <div class="movie-row" id="favoriteMovies"></div>
+    </section>
+
+    <section class="movie-section" id="populares">
+      <div class="section-heading">
+        <h2>Populares</h2>
+        <p>Trailers para elegir la proxima pelicula.</p>
+      </div>
+      <div class="movie-row" id="popularMovies"></div>
+    </section>
+
+    <section class="movie-section" id="accion">
+      <div class="section-heading">
+        <h2>Accion y aventura</h2>
+        <p>Historias con ritmo alto y mundos enormes.</p>
+      </div>
+      <div class="movie-row" id="actionMovies"></div>
+    </section>
+
+    <section class="movie-section" id="drama">
+      <div class="section-heading">
+        <h2>Drama y misterio</h2>
+        <p>Personajes intensos, decisiones dificiles y secretos.</p>
+      </div>
+      <div class="movie-row" id="dramaMovies"></div>
+    </section>
+    <a href="#drama">Drama</a>
+        <a href="#terror">Terror</a>
+        <a href="#comedias">Comedias</a>
+        <a href="#favoritos">Favoritos</a>
+
+        <section class="movie-section" id="terror">
+      <div class="section-heading">
+        <h2>Terror</h2>
+        <p>Suspenso, sustos y noches dificiles de olvidar.</p>
+      </div>
+      <div class="movie-row" id="horrorMovies"></div>
+    </section>
+
+    <section class="movie-section" id="comedias">
+      <div class="section-heading">
+        <h2>Comedias</h2>
+        <p>Historias ligeras para reirse y pasarla bien.</p>
+      </div>
+      <div class="movie-row" id="comedyMovies"></div>
+    </section>
+    </main>
+
+  <div class="modal hidden" id="addMovieModal" role="dialog" aria-modal="true" aria-labelledby="addMovieTitle">
+    <div class="modal-content form-modal-content">
+      <button class="close-button" id="closeAddModal" type="button" aria-label="Cerrar formulario">x</button>
+      <h2 id="addMovieTitle">Agregar pelicula</h2>
+   
+      <form class="movie-form" id="movieForm">
+        <div class="field">
+          <label for="movieTitle">Titulo</label>
+          <input id="movieTitle" name="title" type="text" placeholder="Ejemplo: Interstellar" required>
+        </div>
+
+        <div class="field">
+          <label for="movieDescription">Descripcion</label>
+          <textarea id="movieDescription" name="description" rows="3" placeholder="Escribe una descripcion corta" required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="movieCategory">Categoria</label>
+          <select id="movieCategory" name="category" required>
+            <option value="popular">Populares</option>
+            <option value="action">Accion y aventura</option>
+            <option value="drama">Drama y misterio</option>
+            <option value="horror">Terror</option>
+            <option value="comedy">Comedias</option>
+            <option value="favorite">Favoritos</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="movieTrailer">Trailer de YouTube</label>
+          <input id="movieTrailer" name="trailer" type="text" placeholder="https://www.youtube.com/watch?v=..." required>
+        </div>
+
+        <p class="form-message" id="movieMessage" role="status"></p>
+        <button class="play-button" type="submit">Agregar pelicula</button>
+      </form>
+      </div>
+  </div>
+    
+  <div class="modal hidden" id="trailerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <button class="close-button" id="closeModal" type="button" aria-label="Cerrar trailer">x</button>
+      <h2 id="modalTitle">Trailer</h2>
+      <button class="favorite-button" id="favoriteButton" type="button">Agregar a favoritos</button>
+      <div class="video-frame" id="videoFrame"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
